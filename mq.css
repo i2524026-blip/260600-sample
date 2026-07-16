@@ -1,0 +1,39 @@
+@charset "UTF-8";
+
+@media (max-width: 430px) {
+
+    /* ヒーローセクションのグリッドの調整 */
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
+
+    /* キャッチコピーを幅いっぱいに */
+    .hero-section h1 {
+        /* 1列目から最終列まで*/
+        grid-column: 1 / -1;
+        /* 1行目に表示 */
+        grid-row: 1;
+        /* SP用にフォントサイズを調整 */
+        font-size: 1.5rem;
+        /* 中央寄せに */
+        text-align: center;
+    }
+
+    .hero-section .grid-2 {
+        /* 説明用のテキストは非表示にする */
+        display: none;
+    }
+
+    /* 幅いっぱいに表示 */
+    .hero-section .grid-3 {
+        /* 1列目から最終列まで*/
+        grid-column: 1 / -1;
+        /* 2行目に表示 */
+        grid-row: 2;
+    }
+
+    /* アイテムの表示を幅いっぱいにして、ブラウザ幅に合わせる */
+    .item-section>div {
+        grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+    }
+}

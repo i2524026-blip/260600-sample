@@ -1,0 +1,103 @@
+@charset "UTF-8";
+
+/* ここでブラウザのCSSをリセットする */
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background-color: transparent;
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {}
+
+.container {
+    /* ここでgridを指定 */
+    display: grid;
+    /* 三列のレイアウトにする */
+    grid-template-columns: repeat(3, 1fr);
+    /* 行の高さはコンテンツに合わせて調整 */
+    grid-template-rows: auto;
+    row-gap: 16px;
+    column-gap: 16px;
+    margin: 5%;
+}
+
+header {
+    /* 1列目から最終列まで */
+    grid-column: 1 / -1;
+    /* 1行目に表示 */
+    grid-row: 1;
+}
+
+main {
+    /* 1列目から最終列までのコンテナの全幅 */
+    grid-column: 1/ -1;
+    /* 子要素を縦に並べるためにflexを利用する */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.hero-section {
+    display: grid;
+    /* 三列のレイアウトにする */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.hero-section .grid-1 {
+    grid-column: 1 / 2;
+    grid-row: 1;
+    display: flex;
+    /* キャッチコピーは下揃えに */
+    align-items: flex-end;
+    font-size: 1.8rem;
+}
+
+.hero-section .grid-2 {
+    /* 1列目から2列まで */
+    grid-column: 1 / 2;
+    grid-row: 2;
+}
+
+.hero-section .grid-3 {
+    /* 2列目から最終列まで */
+    grid-column: 2 / -1;
+    /* 1行目から3行目まで */
+    grid-row: 1 / 3;
+}
+
+.hero-section .grid-3 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-section {
+    grid-column: 1 / -1;
+}
+
+.item-section>div {
+    display: grid;
+    /* 各アイテムが300px以上のスペースを確保しつつ、可能な限り横に並ぶようにする */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.item-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+footer {
+    grid-column: 1 / -1;
+}
